@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>🏪 {{ t('post_job') }}</h2>
+{% if error %}<p class="err">{{ t('bad_input') }}</p>{% endif %}
+<form method="post" class="card">
+  <label>{{ t('shop') }}</label>
+  <input name="shop" value="{{ f.get('shop', '') }}" required>
+  <label>{{ t('phone') }}</label>
+  <input name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="{{ f.get('phone', '') }}" required>
+
+  <label>{{ t('skill') }}</label>
+  <div class="tiles">
+    {% for s in skills %}
+    <label class="tile"><input type="radio" name="skill" value="{{ s.id }}" required
+      {{ 'checked' if f.get('skill') == s.id|string }}>
+      <span class="ic">{{ s.icon }}</span><span>{{ tr(s) }}</span></label>
+    {% endfor %}
+  </div>
+
+  <label>{{ t('num_workers') }}</label>
+  <input name="num_workers" type="number" min="1" max="50" value="{{ f.get('num_workers', 1) }}" required>
+  <label>{{ t('wage') }}</label>
+  <input name="wage" type="number" min="100" max="5000" value="{{ f.get('wage', 500) }}" required>
+  <label>{{ t('hours') }}</label>
+  <input name="hours" type="number" min="1" max="16" value="{{ f.get('hours', 8) }}" required>
+
+  <label>{{ t('shift') }}</label>
+  <select name="shift">
+    {% for s in ['morning', 'afternoon', 'full'] %}
+    <option value="{{ s }}" {{ 'selected' if f.get('shift') == s }}>{{ shift_name(s) }}</option>{% endfor %}
+  </select>
+
+  <label>{{ t('locality') }}</label>
+  <select name="locality" required>
+    {% for l in locs %}<option value="{{ l.id }}" {{ 'selected' if f.get('locality') == l.id|string }}>{{ tr(l) }}</option>{% endfor %}
+  </select>
+
+  <label>{{ t('date') }}</label>
+  <input name="job_date" type="date" min="{{ today }}" value="{{ f.get('job_date', today) }}" required>
+  <button class="btn green" type="submit">✅ {{ t('submit') }}</button>
+</form>
+{% endblock %}

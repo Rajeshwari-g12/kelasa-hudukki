@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>📊 {{ t('admin') }}</h2>
+<div class="stats">
+  {% for key, n in stats %}
+  <div class="stat"><b>{{ n }}</b><span>{{ t(key) }}</span></div>
+  {% endfor %}
+</div>
+<a class="btn ghost" href="{{ url_for('home') }}">🏠 {{ t('home') }}</a>
+{% endblock %}

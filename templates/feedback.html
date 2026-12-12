@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>💬 {{ t('feedback') }}</h2>
+{% if sent %}<p class="ok">{{ t('thanks') }}</p>{% endif %}
+<form method="post" class="card">
+  <textarea name="message" rows="4" maxlength="500" placeholder="{{ t('feedback_ph') }}" required></textarea>
+  <button class="btn orange" type="submit">{{ t('submit') }}</button>
+</form>
+{% if feedback_url %}<a class="btn green" href="{{ feedback_url }}" target="_blank" rel="noopener">📝 {{ t('open_form') }}</a>{% endif %}
+<a class="btn ghost" href="{{ url_for('home') }}">🏠 {{ t('home') }}</a>
+{% endblock %}

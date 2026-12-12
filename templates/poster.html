@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="poster card">
+  <h1>{{ t('app_name') }} / Kelasa Hudukki</h1>
+  <p class="sub">ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಕೆಲಸ ಹುಡುಕಿ · Scan to find work</p>
+  <img src="{{ url_for('qr_png') }}" alt="QR code" width="260" height="260">
+  <p class="sub">{{ site }}</p>
+  <button class="btn orange" onclick="window.print()">🖨 Print</button>
+</div>
+{% endblock %}

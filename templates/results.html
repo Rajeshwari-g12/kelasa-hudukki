@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+{% if new %}<p class="ok">✅ {{ t('registered') if mode == 'worker' else t('posted') }}</p>{% endif %}
+
+{% if mode == 'worker' %}
+<h2>{{ t('results_jobs') }}</h2>
+<p class="sub">{{ me.icon }} {{ me.name }} · {{ tr(me, 'skill') }} · 📍 {{ tr(me, 'loc') }}</p>
+{% else %}
+<h2>{{ t('results_workers') }}</h2>
+<p class="sub">{{ me.icon }} {{ me.shop_name }} · {{ tr(me, 'skill') }} · 📍 {{ tr(me, 'loc') }}
+  · ₹{{ me.wage }}{{ t('per_day') }} · {{ me.job_date }}</p>
+{% if me.status == 'open' %}
+<form method="post" action="{{ url_for('job_close', jid=me.id) }}">
+  <button class="btn red" type="submit">🚫 {{ t('close_job') }}</button></form>
+{% else %}<p class="err">{{ t('closed') }}</p>{% endif %}
+{% endif %}
+
+{% for r in results %}
+{% set cls = 'hi' if r.pct >= 80 else ('mid' if r.pct >= 50 else 'lo') %}
+<div class="card result">
+  <span class="badge {{ cls }}">{{ r.pct }}% {{ t('match') }}</span>
+  {% if mode == 'worker' %}
+    {% set j = r.job %}
+    <h3>{{ j.icon }} {{ j.shop_name }}</h3>
+    <p>📍 {{ tr(j, 'loc') }} · 📅 {{ j.job_date }}</p>
+    <p class="wage">₹{{ j.wage }}{{ t('per_day') }} · ⏱ {{ j.hours }} {{ t('hrs') }} · {{ shift_name(j.shift) }}</p>
+    <a class="btn orange" href="{{ url_for('contact_employer', jid=j.id, wid=me.id) }}">📞 {{ t('show_contact') }}</a>
+  {% else %}
+    {% set w = r.worker %}
+    <h3>{{ w.icon }} {{ tr(w, 'skill') }}</h3>
+    <p>📍 {{ tr(w, 'loc') }} · 📅 {{ day_names(w.days) }} · {{ shift_name(w.shift) }}</p>
+    <a class="btn green" href="{{ url_for('contact_worker', wid=w.id, jid=me.id) }}">📞 {{ t('show_contact') }}</a>
+  {% endif %}
+</div>
+{% else %}
+<p class="card">{{ t('no_results') }}</p>
+{% endfor %}
+<a class="btn ghost" href="{{ url_for('home') }}">🏠 {{ t('home') }}</a>
+{% endblock %}

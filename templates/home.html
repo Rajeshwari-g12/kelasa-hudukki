@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>{{ t('app_name') }}</h1>
+  <p>{{ t('tagline') }}</p>
+</section>
+<a class="big orange" href="{{ url_for('worker_new') }}"><span class="ic">👷</span>{{ t('need_work') }}</a>
+<a class="big green" href="{{ url_for('employer_new') }}"><span class="ic">🏪</span>{{ t('need_workers') }}</a>
+<form class="card" method="post" action="{{ url_for('lookup') }}">
+  <label for="phone">{{ t('lookup') }}</label>
+  <input id="phone" name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required>
+  {% if not_found %}<p class="err">{{ t('not_found') }}</p>{% endif %}
+  <button class="btn" type="submit">🔍 {{ t('find') }}</button>
+</form>
+{% endblock %}

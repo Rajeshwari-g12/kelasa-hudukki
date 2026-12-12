@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>👷 {{ t('register_worker') }}</h2>
+{% if error %}<p class="err">{{ t('bad_input') }}</p>{% endif %}
+<form method="post" class="card">
+  <label>{{ t('name') }}</label>
+  <input name="name" value="{{ f.get('name', '') }}" required>
+  <label>{{ t('phone') }}</label>
+  <input name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="{{ f.get('phone', '') }}" required>
+
+  <label>{{ t('skill') }}</label>
+  <div class="tiles">
+    {% for s in skills %}
+    <label class="tile"><input type="radio" name="skill" value="{{ s.id }}" required
+      {{ 'checked' if f.get('skill') == s.id|string }}>
+      <span class="ic">{{ s.icon }}</span><span>{{ tr(s) }}</span></label>
+    {% endfor %}
+  </div>
+
+  <label>{{ t('days') }}</label>
+  <div class="chips">
+    {% set sel = f.getlist('days') if f.getlist is defined else [] %}
+    {% for d in DAYS %}
+    <label class="chip"><input type="checkbox" name="days" value="{{ loop.index0 }}"
+      {{ 'checked' if loop.index0|string in sel }}><span>{{ d }}</span></label>
+    {% endfor %}
+  </div>
+
+  <label>{{ t('shift') }}</label>
+  <select name="shift">
+    {% for s in ['morning', 'afternoon', 'full'] %}
+    <option value="{{ s }}" {{ 'selected' if f.get('shift') == s }}>{{ shift_name(s) }}</option>{% endfor %}
+  </select>
+
+  <label>{{ t('locality') }}</label>
+  <select name="locality" required>
+    {% for l in locs %}<option value="{{ l.id }}" {{ 'selected' if f.get('locality') == l.id|string }}>{{ tr(l) }}</option>{% endfor %}
+  </select>
+
+  <label class="consent"><input type="checkbox" name="consent" value="1" required>
+    <span>{{ t('consent') }}</span></label>
+  <button class="btn orange" type="submit">✅ {{ t('submit') }}</button>
+</form>
+{% endblock %}

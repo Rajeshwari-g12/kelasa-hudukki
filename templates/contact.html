@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ t('contact') }}</h2>
+<div class="card result">
+  <h3>{{ row.icon }} {{ title }}</h3>
+  <p>{{ tr(row, 'skill') }}</p>
+  <p class="phone">📞 {{ phone }}</p>
+  <a class="btn orange" href="tel:+91{{ phone }}">📞 {{ t('call') }}</a>
+  <a class="btn green" href="https://wa.me/91{{ phone }}">💬 {{ t('whatsapp') }}</a>
+</div>
+<a class="btn ghost" href="{{ back }}">⬅ {{ t('back') }}</a>
+{% endblock %}
